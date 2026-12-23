@@ -262,6 +262,20 @@ footer {
   letter-spacing: 1px;
 }
 
+.letter-animation {
+    font-size: 42px;
+    margin-bottom: 12px;
+    animation: cartaFlotando 2s ease-in-out infinite;
+}
+
+@keyframes cartaFlotando {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+    50% {
+        transform: translateY(-12px) rotate(5deg);
+    }
+}
 </style>
 </head>
 
@@ -320,6 +334,7 @@ footer {
     </form>
 
     <div id="result">
+     <div class="letter-animation">💌</div>
       <p id="resultTitle">EL NÚMERO DE TU SOBRE ES:</p>
       <div class="number" id="number"></div>
       <p class="message">
