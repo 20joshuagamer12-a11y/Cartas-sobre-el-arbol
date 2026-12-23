@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cartas sobre el árbol 🎄</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  color: #fff8e9;
+  background:
+    radial-gradient(ellipse at top, #244c3c 0%, #102b25 45%, #071713 100%);
+  overflow-x: hidden;
+}
+
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, white 98%, transparent),
+    radial-gradient(2px 2px at 90px 120px, white 98%, transparent),
+    radial-gradient(3px 3px at 180px 80px, white 98%, transparent),
+    radial-gradient(2px 2px at 260px 200px, white 98%, transparent);
+  background-size: 300px 300px;
+  animation: snow 12s linear infinite;
+  opacity: .65;
+}
+
+@keyframes snow {
+  from { background-position: 0 0; }
+  to { background-position: 100px 300px; }
+}
+
+main {
+  width: 100%;
+  min-height: 100vh;
+  padding: 35px 18px 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+.small-title {
+  color: #e6c987;
+  letter-spacing: 4px;
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+h1 {
+  font-size: clamp(30px, 8vw, 48px);
+  margin: 12px 0 5px;
+  color: #f5dfaa;
+  text-shadow: 0 0 20px #d7a94d66;
+}
+
+.subtitle {
+  color: #d6dccc;
+  font-size: 15px;
+  max-width: 320px;
+  line-height: 1.6;
+  margin: 8px auto 20px;
+}
+
+.tree {
+  position: relative;
+  width: 260px;
+  height: 310px;
+  margin: 5px auto 20px;
+}
+
+.layer {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: solid transparent;
+  border-right: solid transparent;
+  border-bottom: solid #1e7048;
+  filter: drop-shadow(0 0 9px #4eac7040);
+}
+
+.layer.one {
+  top: 0;
+  border-left-width: 48px;
+  border-right-width: 48px;
+  border-bottom-width: 90px;
+}
+
+.layer.two {
+  top: 55px;
+  border-left-width: 82px;
+  border-right-width: 82px;
+  border-bottom-width: 115px;
+  border-bottom-color: #185b3c;
+}
+
+.layer.three {
+  top: 125px;
+  border-left-width: 120px;
+  border-right-width: 120px;
+  border-bottom-width: 135px;
+  border-bottom-color: #124b33;
+}
+
+.trunk {
+  position: absolute;
+  width: 36px;
+  height: 42px;
+  background: #70452c;
+  bottom: 0;
+  left: 112px;
+  border-radius: 3px;
+}
+
+.star {
+  position: absolute;
+  z-index: 2;
+  top: -21px;
+  left: 108px;
+  color: #ffdf75;
+  font-size: 43px;
+  text-shadow: 0 0 18px #ffe17d;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 8px #ffe17d; }
+  to { text-shadow: 0 0 25px #ffe17d, 0 0 40px #ffe17d; }
+}
+
+.light {
+  position: absolute;
+  z-index: 3;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ffd86c;
+  box-shadow: 0 0 12px 4px #ffd86c77;
+  animation: blink 1.5s infinite alternate;
+}
+
+.light:nth-of-type(even) {
+  background: #e77b69;
+  box-shadow: 0 0 12px 4px #e77b6977;
+  animation-delay: .7s;
+}
+
+@keyframes blink {
+  from { opacity: .45; }
+  to { opacity: 1; }
+}
+
+.envelope {
+  position: absolute;
+  z-index: 4;
+  width: 35px;
+  height: 25px;
+  background: #f4dfb7;
+  color: #8a3e35;
+  border: 1px solid #c9a978;
+  border-radius: 3px;
+  font-size: 17px;
+  display: grid;
+  place-items: center;
+  transform: rotate(-8deg);
+  box-shadow: 0 3px 8px #0005;
+}
+
+.envelope:nth-of-type(even) {
+  transform: rotate(9deg);
+  background: #f0c7b7;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 14px 27px;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #e9c77f, #bd8e48);
+  color: #203426;
+  box-shadow: 0 5px 20px #0004;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+.panel {
+  width: min(100%, 370px);
+  padding: 25px 20px;
+  border: 1px solid #d9bd7b66;
+  border-radius: 18px;
+  background: #102c24dd;
+  box-shadow: 0 12px 40px #0004;
+  margin-top: 12px;
+}
+
+.panel h2 {
+  color: #f0d69b;
+  font-size: 23px;
+  margin: 0 0 10px;
+}
+
+.panel p {
+  color: #d9dfd4;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 12px 0 15px;
+  border-radius: 9px;
+  border: 1px solid #c9aa70;
+  background: #f9f1df;
+  color: #253b2e;
+  font-size: 16px;
+  text-align: center;
+  outline: none;
+}
+
+#result {
+  display: none;
+  margin-top: 22px;
+  padding: 18px 10px;
+  border-top: 1px solid #d9bd7b66;
+}
+
+.number {
+  font-size: 48px;
+  color: #f5d68c;
+  margin: 10px;
+  letter-spacing: 5px;
+}
+
+.message {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #e4e7dc;
+}
+
+footer {
+  color: #b9c7b8;
+  font-size: 12px;
+  margin-top: 28px;
+  letter-spacing: 1px;
+}
+
+</style>
+</head>
+
+<body>
+<div class="snow"></div>
+
+<main>
+  <div class="small-title">UNA NAVIDAD ESPECIAL · 2026</div>
+
+  <h1>Cartas sobre el árbol</h1>
+
+  <p class="subtitle">
+    Esta Navidad, entre luces y recuerdos,
+    hay una pequeña sorpresa esperándote...
+  </p>
+
+  <div class="tree">
+    <div class="star">★</div>
+    <div class="layer one"></div>
+    <div class="layer two"></div>
+    <div class="layer three"></div>
+    <div class="trunk"></div>
+
+    <div class="light" style="top:65px;left:110px"></div>
+    <div class="light" style="top:110px;left:65px"></div>
+    <div class="light" style="top:135px;left:170px"></div>
+    <div class="light" style="top:185px;left:90px"></div>
+    <div class="light" style="top:215px;left:190px"></div>
+    <div class="light" style="top:245px;left:125px"></div>
+
+    <div class="envelope" style="top:105px;left:25px">♡</div>
+    <div class="envelope" style="top:155px;right:15px">♡</div>
+    <div class="envelope" style="top:220px;left:40px">♡</div>
+    <div class="envelope" style="top:235px;right:35px">♡</div>
+  </div>
+
+  <button id="startButton" onclick="showSearch()">
+    Descubrir mi carta ♡
+  </button>
+
+  <section class="panel" id="searchPanel" style="display:none">
+    <h2>Una carta para vos 💌</h2>
+    <p>Escribí tu nombre para descubrir cuál es tu sobre.</p>
+
+    <form id="searchForm">
+      <input
+        type="text"
+        id="name"
+        placeholder="Escribí tu nombre..."
+        autocomplete="off"
+        required
+      >
+      <button type="submit" id="searchButton">
+        Buscar mi carta
+      </button>
+    </form>
+
+    <div id="result">
+      <p id="resultTitle">EL NÚMERO DE TU SOBRE ES:</p>
+      <div class="number" id="number"></div>
+      <p class="message">
+        ¡Tu carta te está esperando! ❤️<br>
+        Buscá en el árbol el sobre que tenga tu número.
+      </p>
+    </div>
+  </section>
+
+  <footer>HECHO CON CARIÑO ♡</footer>
+</main>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbyI_ku2eGgX7x61KOnIHA2iGbRPOxsqhOjrI0qeZHJcF-lRLfhrZ8yfdeHNAyNeBkQ/exec";
+
+function showSearch() {
+  document.getElementById("startButton").style.display = "none";
+  document.getElementById("searchPanel").style.display = "block";
+  document.getElementById("name").focus();
+}
+
+document.getElementById("searchForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const button = document.getElementById("searchButton");
+  const result = document.getElementById("result");
+  const title = document.getElementById("resultTitle");
+  const number = document.getElementById("number");
+
+  if (!name) return;
+
+  button.disabled = true;
+  button.textContent = "Buscando...";
+  result.style.display = "block";
+  title.textContent = "UN MOMENTITO...";
+  number.textContent = "♡";
+
+  try {
+    const response = await fetch(
+      API_URL + "?nombre=" + encodeURIComponent(name)
+    );
+
+    const data = await response.json();
+
+    if (data.encontrado) {
+      title.textContent = "EL NÚMERO DE TU SOBRE ES:";
+      number.textContent = data.numero;
+    } else {
+      title.textContent = "NO ENCONTRAMOS TU CARTA";
+      number.textContent = "♡";
+      result.querySelector(".message").textContent =
+        "Revisá que hayas escrito bien tu nombre e intentá nuevamente.";
+    }
+  } catch (error) {
+    title.textContent = "NO SE PUDO REALIZAR LA BÚSQUEDA";
+    number.textContent = "♡";
+    result.querySelector(".message").textContent =
+      "Hubo un problema de conexión. Intentá nuevamente.";
+  }
+
+  button.disabled = false;
+  button.textContent = "Buscar mi carta";
+});
+</script>
+
+</body>
+</html>
