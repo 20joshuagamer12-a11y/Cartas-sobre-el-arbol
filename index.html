@@ -243,10 +243,30 @@ input {
 }
 
 .number {
-  font-size: 48px;
-  color: #f5d68c;
-  margin: 10px;
-  letter-spacing: 5px;
+    font-size: 48px;
+    color: #f5d68c;
+    margin: 10px;
+    letter-spacing: 5px;
+    opacity: 0;
+    animation: numeroRevela 1s ease-out 1.2s forwards;
+}
+
+@keyframes numeroRevela {
+    0% {
+        opacity: 0;
+        transform: scale(0.4);
+        text-shadow: none;
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.2);
+        text-shadow: 0 0 25px #f5d68c;
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        text-shadow: 0 0 12px #f5d68c;
+    }
 }
 
 .message {
@@ -353,8 +373,8 @@ footer {
       <p id="resultTitle">EL NÚMERO DE TU SOBRE ES:</p>
       <div class="number" id="number"></div>
       <p class="message">
-        ¡Tu carta te está esperando! ❤️<br>
-        Buscá en el árbol el sobre que tenga tu número.
+        Tu carta te espera sobre el árbol ♡<br>
+Buscá el sobre que tenga tu número. 💌
       </p>
     </div>
   </section>
