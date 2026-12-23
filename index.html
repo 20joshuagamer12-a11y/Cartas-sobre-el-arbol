@@ -263,11 +263,26 @@ footer {
 }
 
 .letter-animation {
-    font-size: 42px;
+    display: inline-block;
+    font-size: 48px;
     margin-bottom: 12px;
-    animation: cartaFlotando 2s ease-in-out infinite;
+    animation: cartaEntrada 1.5s ease-out forwards;
 }
 
+@keyframes cartaEntrada {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) rotate(-180deg) scale(0.4);
+    }
+    70% {
+        opacity: 1;
+        transform: translateY(-8px) rotate(12deg) scale(1.15);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+}
 @keyframes cartaFlotando {
     0%, 100% {
         transform: translateY(0) rotate(-5deg);
